@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Snow Verdict — Plow, Blower, or Shovel?</title>
+<meta name="description" content="Snow-removal judge for homeowners and landlords: season plow contract vs per-visit plow vs buying a snowblower vs shoveling, priced with your time.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{--bg:#0C150D;--surface:#142014;--text:#EFF0E2;--accent:#A89B5C;--accent2:#2E4A2E;--muted:#B9BCA6;--line:#2E4A2E;--danger:#D98A7A}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0C150D,#101c10);color:var(--text);font-family:Georgia,serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+.eyebrow{color:var(--accent);letter-spacing:.22em;text-transform:uppercase;font-size:12px;text-align:center}
+h1{font-size:clamp(38px,7vw,68px);line-height:.95;text-align:center;margin:10px 0}h2{color:var(--accent);font-size:24px;margin:0 0 12px}
+.sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 22px;font-style:italic}
+.divider{text-align:center;color:var(--accent);letter-spacing:.5em;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#172716,#142014);border:1px solid var(--line);border-top:2px solid var(--accent);padding:20px;border-radius:4px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}input,select{width:100%;padding:10px;background:#0C150D;border:1px solid var(--line);color:var(--text);font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:var(--accent2);color:var(--text);border:1px solid var(--accent);padding:12px 16px;font-family:Georgia,serif;font-size:16px;cursor:pointer;width:100%;margin-top:14px}
+button.secondary{background:transparent;color:var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}.presets button{width:auto;margin:0;padding:8px 10px;font-size:13px}
+.seal{width:170px;height:170px;border-radius:50%;border:3px double var(--accent);display:flex;align-items:center;justify-content:center;text-align:center;margin:0 auto;padding:18px;font-weight:bold;color:var(--accent);font-size:19px;line-height:1.1;background:#0C150D}
+.big{font-size:42px;color:var(--accent);text-align:center;margin:8px 0}.center{text-align:center;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:right}td:first-child,th:first-child{text-align:left}
+.bar{height:18px;display:flex;overflow:hidden;border:1px solid var(--line);margin:10px 0}.bar div{height:100%}
+.small{font-size:13px;color:var(--muted)} .warn{color:var(--danger);font-weight:bold}
+.check{display:flex;gap:8px;align-items:center;margin-top:14px}.check input{width:auto}
+textarea{width:100%;min-height:110px;background:#0C150D;color:var(--text);border:1px solid var(--line);padding:10px}
+.saved{font-size:14px}.saved div{border-bottom:1px solid var(--line);padding:8px 0}
+</style></head><body><div class="wrap">
+<div class="eyebrow">❦ The Snow Verdict ❦</div><h1>Plow, Blower,<br>or Shovel?</h1>
+<p class="sub">Winter always sends a bill. The only question is whether you pay it in cash, in machinery, or in mornings spent outside at 6 a.m. This judge prices all four roads — with your time counted as money, because it is.</p>
+<div class="divider">❦ · ❦ · ❦</div>
+<div class="card"><h2>Start with a place like yours</h2><div class="presets">
+<button data-preset="suburban">Suburban Driveway</button><button data-preset="landlord">Landlord — 3 Units</button><button data-preset="rural">Long Rural Drive</button><button data-preset="city">Small City Lot</button></div></div>
+<div style="height:16px"></div>
+<div class="grid">
+<div class="card"><h2>Your winter</h2>
+<div class="row"><div><label>Hold / plan ahead (years)</label><input id="years" type="number" value="7"></div><div><label>Storms needing clearing / year</label><input id="storms" type="number" value="9"></div></div>
+<div class="row"><div><label>Minutes to shovel one storm</label><input id="shovelMin" type="number" value="55"></div><div><label>Minutes with a blower</label><input id="blowerMin" type="number" value="25"></div></div>
+<div class="row"><div><label>Your time is worth ($/hour)</label><input id="hourly" type="number" value="30"></div><div><label>Discount rate (%)</label><input id="discount" type="number" value="4" step="0.5"></div></div>
+<label class="check"><input id="health" type="checkbox"> Shoveling is a health / back risk for me (or a tenant / family member)</label>
+<label class="check"><input id="mustClear" type="checkbox" checked> Drive must be clear early — work, tenants, or town fines if it isn't</label>
+</div>
+<div class="card"><h2>The four roads</h2>
+<div class="row"><div><label>Season plow contract ($/year)</label><input id="contract" type="number" value="650"></div><div><label>Per-visit plow ($/storm)</label><input id="perVisit" type="number" value="65"></div></div>
+<div class="row"><div><label>Snowblower price ($)</label><input id="blowerPrice" type="number" value="950"></div><div><label>Blower life (years)</label><input id="blowerLife" type="number" value="10"></div></div>
+<div class="row"><div><label>Blower fuel + upkeep ($/yr)</label><input id="blowerUpkeep" type="number" value="60"></div><div><label>Shovels / salt / gear ($/yr)</label><input id="gear" type="number" value="70"></div></div>
+<div class="row"><div><label>Plow price rise (%/yr)</label><input id="plowRise" type="number" value="3" step="0.5"></div><div><label>Late / missed-clear fine risk ($/yr if DIY)</label><input id="fineRisk" type="number" value="40"></div></div>
+</div></div>
+<div style="height:16px"></div>
+<div class="grid"><div class="card"><div class="seal" id="seal">—</div><div class="big" id="headline">—</div><p class="center" id="verdictText">—</p><div id="warn"></div>
+<h2>Money anatomy — NPV over your hold</h2><div class="bar" id="bar"></div><div id="ledger"></div></div>
+<div class="card"><h2>Solvers &amp; sensitivity</h2><div id="solvers"></div><h2 style="margin-top:18px">What if storms change?</h2><div id="sens"></div><p class="small">Method: every road is discounted year by year. Plow prices rise each year. The blower road charges the full machine up front, credits its remaining life at the end of your hold, and still charges your (shorter) time outside. Shoveling charges no cash for labour — it charges your hours, plus gear, salt, and the missed-clear risk you entered. If shoveling is a health risk, the judge will not crown it, however cheap it looks.</p></div></div>
+<div style="height:16px"></div>
+<div class="grid"><div class="card"><h2>Save this case</h2><label>Case name</label><input id="caseName" value="My driveway"><button id="saveBtn">Save case</button><button class="secondary" id="copyBtn">Copy summary</button><div class="saved" id="saved"></div></div>
+<div class="card"><h2>Your summary</h2><textarea id="summary" readonly></textarea><p class="small">No accounts, no tracking. Cases live only in this browser. Not a medical or safety assessment — if a clinician has told you not to shovel, that instruction outranks any spreadsheet here.</p></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
+const money=v=>{const s=v<0?"-$":"$";return s+Math.abs(Math.round(v)).toLocaleString()};
+function npvAnnual(annual,years,rise,disc){let t=0;for(let y=0;y<years;y++){t+=(annual*Math.pow(1+rise,y))/Math.pow(1+disc,y)}return t}
+function calc(){
+ const years=Math.max(1,num('years')),storms=Math.max(0,num('storms')),disc=num('discount')/100,rise=num('plowRise')/100;
+ const hourly=num('hourly');
+ const contractNPV=npvAnnual(num('contract'),years,rise,disc);
+ const perVisitNPV=npvAnnual(num('perVisit')*storms,years,rise,disc);
+ const blowerTimeHrs=storms*(num('blowerMin')/60);
+ const blowerAnnual=num('blowerUpkeep')+blowerTimeHrs*hourly;
+ let blowerNPV=num('blowerPrice')+npvAnnual(blowerAnnual,years,0,disc);
+ const life=Math.max(1,num('blowerLife')); const remain=Math.max(0,life-years)/life; blowerNPV-= (num('blowerPrice')*remain)/Math.pow(1+disc,years);
+ const shovelAnnual=num('gear')+num('fineRisk')+storms*(num('shovelMin')/60)*hourly;
+ const shovelNPV=npvAnnual(shovelAnnual,years,0,disc);
+ const roads=[{name:'Season contract',v:contractNPV},{name:'Per-visit plow',v:perVisitNPV},{name:'Buy the blower',v:blowerNPV},{name:'Shovel it yourself',v:shovelNPV}];
+ roads.sort((a,b)=>a.v-b.v);
+ const best=roads[0], second=roads[1], gap=second.v-best.v;
+ let seal, text;
+ if($('health').checked && best.name==='Shovel it yourself'){seal='PROTECT YOUR BACK'; text='Shoveling wins on paper by '+money(gap)+' over '+second.name.toLowerCase()+', but you flagged it as a health risk. The judge refuses to crown it — take the next road: '+second.name+'.';}
+ else if(gap<200){seal='CLOSE CALL'; text='The top two roads land within '+money(gap)+' over '+years+' years. Pick on reliability and how much you hate cold mornings, not on price.';}
+ else if(best.name==='Season contract'){seal='HIRE THE PLOW'; text='The season contract is the cheapest honest road, beating '+second.name.toLowerCase()+' by '+money(gap)+' in present value. One bill, clear drive, no 6 a.m. heroics.';}
+ else if(best.name==='Per-visit plow'){seal='PAY PER STORM'; text='Per-visit wins by '+money(gap)+'. In a light-snow place, paying only when it actually snows beats a season contract written for a worse winter.';}
+ else if(best.name==='Buy the blower'){seal='BUY THE BLOWER'; text='The blower wins by '+money(gap)+'. You still go outside — but for '+num('blowerMin')+' minutes instead of '+num('shovelMin')+', and the machine keeps value past this hold.';}
+ else {seal='SHOVEL IT'; text='Shoveling wins by '+money(gap)+' — provided your time really is worth only what you entered and the early-clear risk stays low. Raise your hourly rate and watch this verdict flip.';}
+ $('seal').textContent=seal; $('headline').textContent=money(best.v)+' — '+best.name;
+ $('verdictText').textContent=text;
+ $('warn').innerHTML=($('mustClear').checked&&best.name==='Shovel it yourself')?'<p class="warn">Early-clear warning: you said this drive must be clear early. One overslept storm can cost more than a season of savings.</p>':'';
+ const max=Math.max(...roads.map(r=>r.v),1); const colors=['#A89B5C','#2E4A2E','#7A6A35','#4A5A3A'];
+ $('bar').innerHTML=roads.map((r,i)=>'<div style="width:'+(r.v/ (roads.reduce((a,b)=>a+b.v,0))*100)+'%;background:'+colors[i]+'"></div>').join('');
+ $('ledger').innerHTML='<table><tr><th>Road</th><th>NPV</th><th>Per year</th></tr>'+roads.map(r=>'<tr><td>'+r.name+'</td><td>'+money(r.v)+'</td><td>'+money(r.v/years)+'</td></tr>').join('')+'</table>';
+ // solvers: break-even storms for per-visit vs contract, break-even hourly for shovel vs best paid
+ let beStorms='—'; if(num('perVisit')>0){beStorms=(num('contract')/num('perVisit')).toFixed(1)+' storms/yr';}
+ let beHourly='—'; // solve hourly where shovel NPV = contract NPV
+ const shovelFixed=npvAnnual(num('gear')+num('fineRisk'),years,0,disc); const hrsPerYear=storms*(num('shovelMin')/60);
+ if(hrsPerYear>0){const h=(contractNPV-shovelFixed)/(npvAnnual(hrsPerYear,years,0,disc)); beHourly='$'+Math.max(0,h).toFixed(2)+'/hr vs the contract';}
+ $('solvers').innerHTML='<p>Break-even storms (per-visit vs contract): <b>'+beStorms+'</b> — above that, the contract wins.</p><p>Break-even time value (shovel vs contract): <b>'+beHourly+'</b> — value your mornings above that and shoveling stops being cheap.</p><p>Blower payback vs per-visit: <b>'+( (num('perVisit')*storms - blowerAnnual)>0 ? (num('blowerPrice')/(num('perVisit')*storms-blowerAnnual)).toFixed(1)+' years':'never on these numbers')+'</b>.</p>';
+ let rows=''; [4,7,9,12,16,20].forEach(s=>{const pv=npvAnnual(num('perVisit')*s,years,rise,disc); const sh=npvAnnual(num('gear')+num('fineRisk')+s*(num('shovelMin')/60)*hourly,years,0,disc); rows+='<tr><td>'+s+' storms</td><td>'+money(contractNPV)+'</td><td>'+money(pv)+'</td><td>'+money(sh)+'</td></tr>'});
+ $('sens').innerHTML='<table><tr><th>Winter</th><th>Contract</th><th>Per-visit</th><th>Shovel</th></tr>'+rows+'</table>';
+ $('summary').value='The Snow Verdict — '+seal+'\nBest road: '+best.name+' at '+money(best.v)+' NPV over '+years+' years.\nRunner-up: '+second.name+' at '+money(second.v)+' (gap '+money(gap)+').\nStorms/yr: '+storms+', time value: $'+hourly+'/hr, contract: '+money(num('contract'))+'/yr, blower: '+money(num('blowerPrice'))+'.';
+ renderSaved();
+}
+const presets={suburban:{years:7,storms:9,shovelMin:55,blowerMin:25,hourly:30,contract:650,perVisit:65,blowerPrice:950,blowerLife:10,blowerUpkeep:60,gear:70,fineRisk:40},landlord:{years:5,storms:10,shovelMin:90,blowerMin:40,hourly:35,contract:1100,perVisit:95,blowerPrice:1250,blowerLife:9,blowerUpkeep:90,gear:110,fineRisk:150},rural:{years:10,storms:12,shovelMin:150,blowerMin:60,hourly:28,contract:1400,perVisit:120,blowerPrice:1800,blowerLife:11,blowerUpkeep:120,gear:90,fineRisk:20},city:{years:5,storms:7,shovelMin:25,blowerMin:12,hourly:32,contract:450,perVisit:55,blowerPrice:650,blowerLife:10,blowerUpkeep:40,gear:60,fineRisk:120}};
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const p=presets[b.dataset.preset];Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k]});calc()}));
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+function renderSaved(){const list=JSON.parse(localStorage.getItem('snow-verdict')||'[]');$('saved').innerHTML=list.map((x,i)=>'<div><b>'+x.name+'</b> — '+x.seal+' · '+x.best+'<br><span class="small">'+x.date+'</span></div>').join('')||'<p class="small">No saved cases yet.</p>'}
+$('saveBtn').addEventListener('click',()=>{const list=JSON.parse(localStorage.getItem('snow-verdict')||'[]');list.unshift({name:$('caseName').value||'Untitled',seal:$('seal').textContent,best:$('headline').textContent,date:new Date().toLocaleDateString()});localStorage.setItem('snow-verdict',JSON.stringify(list.slice(0,12)));renderSaved()});
+$('copyBtn').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('summary').value)});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+calc();
+</script></body></html>
